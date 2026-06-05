@@ -1,0 +1,344 @@
+.App {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.subtitle {
+  color: #888;
+  margin-top: -1rem;
+  margin-bottom: 2rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.bill-input-form .input-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.bill-input-form input {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 1rem;
+  flex: 1;
+  max-width: 300px;
+  transition: border-color 0.2s;
+}
+
+.bill-input-form input:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+.bill-input-form button {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #646cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bill-input-form button:hover {
+  background-color: #535bf2;
+  transform: translateY(-1px);
+}
+
+.error-message {
+  color: #ff4d4f;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.bill-list-container {
+  text-align: left;
+}
+
+.bill-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.remove-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 77, 79, 0.5);
+  background-color: transparent;
+  color: #ff4d4f;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.remove-btn:hover {
+  background-color: #ff4d4f;
+  color: white;
+}
+
+.bill-list-footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+.empty-list {
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+  color: #666;
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.calculate-button {
+  padding: 1.2rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.calculate-button:hover:not(:disabled) {
+  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.calculate-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.calculate-button.loading {
+  background-color: #888;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.results-section {
+  text-align: left;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  scroll-margin-top: 2rem;
+}
+
+.summary-stat {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  background-color: rgba(76, 175, 80, 0.1);
+  border-left: 5px solid #4caf50;
+  border-radius: 8px;
+  color: #e8f5e9;
+}
+
+.allocations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.car-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(100, 108, 255, 0.4);
+}
+
+.car-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.car-card-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #646cff;
+}
+
+.tier-badge {
+  background-color: #646cff;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.tier-badge.no-tier {
+  background-color: #444;
+}
+
+.car-card-body .total-amount {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.bill-list-mini h4 {
+  margin: 0 0 0.8rem 0;
+  font-size: 0.85rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.bill-list-mini ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bill-list-mini li {
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+}
+
+.bill-list-mini li::after {
+  content: "THB";
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.unused-bills {
+  padding: 1.5rem;
+  background-color: rgba(255, 152, 0, 0.05);
+  border: 1px dashed rgba(255, 152, 0, 0.3);
+  border-radius: 12px;
+}
+
+.unused-bills h3 {
+  margin: 0 0 0.5rem 0;
+  color: #ff9800;
+}
+
+.unused-bills p {
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.unused-bills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+}
+
+.unused-bills li {
+  background-color: rgba(255, 152, 0, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #ffb74d;
+}
+
+.unused-total {
+  text-align: right;
+  font-size: 1rem;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .App {
+    padding: 1rem;
+  }
+
+  .bill-input-form .input-group {
+    flex-direction: column;
+  }
+
+  .bill-input-form input {
+    max-width: none;
+  }
+
+  .calculate-button {
+    width: 100%;
+  }
+
+  .allocations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
